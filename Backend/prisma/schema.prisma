@@ -1,0 +1,41 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/@prisma/client/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User{
+  id String @id  @default(uuid())
+  username String @unique
+  password String
+  gender Gender
+  channelName String
+  Banner String?
+  profilePicture String?
+  subscribers Int @default(0)
+  description String?
+  uploads Uploads[]
+}
+model Uploads{
+  id String @id @default(uuid())
+  videoUrl String
+  thumbnailUrl String
+  title String?
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}
+enum Gender{
+  Male
+  Female
+  Others
+}
